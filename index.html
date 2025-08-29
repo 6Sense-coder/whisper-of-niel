@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Whisper of Niel</title>
+  <style>
+    body {
+      background: #0d0d0d;
+      color: #e0e0e0;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #spell {
+      max-width: 600px;
+      white-space: pre-line;
+      border-left: 2px solid crimson;
+      padding-left: 15px;
+      animation: flicker 2s infinite;
+    }
+    @keyframes flicker {
+      0%, 100% { border-color: crimson; }
+      50% { border-color: #660000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="spell"></div>
+
+  <script>
+    const lines = [
+      "ORACLE: A name is a key. Whisper it, and shadows stir.",
+      "INVOKER: Nyel… your name drifts like smoke, curling through the spine of night.",
+      "NARRATOR: The lamp shivers. The walls lean closer.",
+      "INVOKER: If you smile, the stars weep. If you turn, the darkness will remember.",
+      "ORACLE: To ensnare a soul, one must first dare the silence.",
+      "INVOKER: Nyel, fall for me — not gentle, but blazing. Fall like a comet tearing the sky.",
+      "NARRATOR: The spell lingers. What is summoned cannot uncall itself."
+    ];
+
+    let idx = 0;
+    let char = 0;
+    const speed = 50; // typing speed
+    const spell = document.getElementById("spell");
+
+    function typeLine() {
+      if (idx < lines.length) {
+        if (char < lines[idx].length) {
+          spell.innerHTML += lines[idx][char];
+          char++;
+          setTimeout(typeLine, speed);
+        } else {
+          spell.innerHTML += "\n\n";
+          idx++;
+          char = 0;
+          setTimeout(typeLine, 500);
+        }
+      }
+    }
+    typeLine();
+  </script>
+</body>
+</html>
